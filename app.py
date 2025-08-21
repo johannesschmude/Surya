@@ -232,9 +232,8 @@ def run_inference(init_time_idx, plt_channel_idx, hours_ahead):
                 sl_scale_factor=sl_scale_factors[plt_channel_idx],
             )
         )
-        vmin = max(vmin, sample_data["ts"][plt_channel_idx, i].min())
-        #vmax = min(vmax, np.quantile(sample_data["ts"][plt_channel_idx, i], 0.99))
-        vmax = min(vmax, sample_data["ts"][plt_channel_idx, i].max())
+        vmin = max(vmin, input_image[i].min())
+        vmax = min(vmax, np.quantile(input_image[i], 0.99))
 
     if plt_channel_str.startswith("aia"):
         cm_name = "sdo" + plt_channel_str
